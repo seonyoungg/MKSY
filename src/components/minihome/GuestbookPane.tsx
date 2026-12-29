@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useToast } from '@/components/shared/Toast';
 import { formatYmd } from '@/lib/date';
 import { useGuestbook } from '@/lib/records';
 import { useLocalStorage } from '@/lib/useLocalStorage';
+import { loadLottie, SendingOverlay } from './SendingOverlay';
 
 const AVATARS = [
   { icon: '🐠', name: '흰동가리' },
@@ -22,6 +23,10 @@ const STATUS_TEXT = {
   error: '방명록을 불러오지 못했어요. 잠시 뒤 다시 열어주세요.',
 };
 
+// 저장이 빨리 끝나도 애니메이션이 깜빡이지 않도록 최소한 보여줄 시간
+const MIN_SENDING_MS = 1200;
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export function GuestbookPane() {
   const { toast } = useToast();
   const { entries, add, status } = useGuestbook();
@@ -29,22 +34,31 @@ export function GuestbookPane() {
   const avatar = AVATARS[storedAvatar] ? storedAvatar : 0;
   const [name, setName] = useState('');
   const [msg, setMsg] = useState('');
+  const [sending, setSending] = useState(false);
+  // 화면이 다시 그려지기 전에 연달아 눌러도 막도록 state와 따로 둡니다.
+  const locked = useRef(false);
 
   const submit = async (e: React.SyntheticEvent) => {
     e.preventDefault();
-    if (!name.trim() || !msg.trim()) return;
+    if (locked.current || !name.trim() || !msg.trim()) return;
+    locked.current = true;
+    setSending(true);
     try {
-      await add({ name: name.trim(), msg: msg.trim(), av: avatar });
+      await Promise.all([add({ name: name.trim(), msg: msg.trim(), av: avatar }), wait(MIN_SENDING_MS)]);
       setMsg('');
       toast('방명록을 남겼어요!');
     } catch {
       toast('글을 남기지 못했어요. 잠시 뒤 다시 시도해주세요');
+    } finally {
+      locked.current = false;
+      setSending(false);
     }
   };
 
   return (
     <>
-      <form className="gbf" onSubmit={submit}>
+      <form className="gbf" onSubmit={submit} onFocus={() => void loadLottie().catch(() => {})} aria-busy={sending}>
+        {sending && <SendingOverlay />}
         <div className="avpick" role="radiogroup" aria-label="캐릭터 선택">
           {AVATARS.map((a, i) => (
             <button
@@ -78,7 +92,7 @@ export function GuestbookPane() {
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
-          <button className="btn on" type="submit">
+          <button className="btn on" type="submit" disabled={sending}>
             확인
           </button>
         </div>

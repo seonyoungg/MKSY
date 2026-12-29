@@ -666,7 +666,23 @@
 }
 
 /* guestbook */
+.mini .sending {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  border-radius: 3px;
+  background: rgba(247, 251, 253, 0.94);
+  color: var(--frame2);
+}
+.mini .sending .ani {
+  width: 96px;
+  height: 96px;
+}
 .mini .gbf {
+  position: relative;
   border: 1px solid var(--line);
   background: #f7fbfd;
   padding: 8px;
