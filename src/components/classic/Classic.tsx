@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CopyButton, ToastProvider } from '@/components/shared/Toast';
 import { ACCOUNTS, CONTACTS, MAPS, VENUE, telHref } from '@/lib/wedding';
+import { RecordVisit } from '@/lib/visits';
 import { Countdown } from './Countdown';
 import { Cover } from './Cover';
 import { Gallery } from './Gallery';
@@ -40,6 +41,7 @@ export function Classic({ className }: { className: string }) {
   return (
     <div className={`classic ${className}`}>
       <ToastProvider copiedText="복사되었습니다">
+        <RecordVisit />
         <div className="wrap">
           <Cover />
 
