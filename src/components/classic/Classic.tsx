@@ -91,7 +91,7 @@ export function Classic({ className }: { className: string }) {
               <p>
                 우리가 가장 좋아하는 바다에서
                 <br />
-                소중한 버디들과 함께 미리 약속했어요.
+                소중한 친구들과 함께 미리 약속했어요.
               </p>
             </div>
             <div className="two">
