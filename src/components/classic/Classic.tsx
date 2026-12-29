@@ -50,13 +50,13 @@ export function Classic({ className }: { className: string }) {
             <p className="body">
               <b className="ac">선</b>뜻 서로의 버디가 되어
               <br />
-              <b className="ac">영</b>원히 함께할 다이빙을 시작합니다.
+              <b className="ac">영</b>원히 함께할 평생의 여정을 약속합니다.
               <br />
-              <b className="ac">민</b>규와 선영, 수많은 바다를 나란히 누벼온 두 사람이
+              <b className="ac">민</b>규와 선영, 수많은 바다를 함께 여행해 온 두 사람이
               <br />
-              <b className="ac">규</b>정된 수심도, 정해진 여정도 없이
+              <b className="ac">규</b>정된 목적지 없이, 함께할 내일을 향해
               <br />
-              평생 서로의 곁을 지키겠습니다.
+              나아가겠습니다.
               <br />
               <br />
               저희 두 사람의 새로운 출발에
@@ -141,11 +141,11 @@ export function Classic({ className }: { className: string }) {
           <Reveal className="quote">
             <Image src="/img/quote.jpg" alt="노을 속 두 사람" width={933} height={1400} sizes={WIDE} />
             <p>
-              깊이 내려갈수록 고요해지는 바다처럼
+              서로를 이해하고 배려하며
               <br />
-              서로에게 가장 편안한 곳이 되어
+              변함없는 사랑과 믿음으로
               <br />
-              오래오래 함께하겠습니다.
+              평생을 함께하겠습니다.
             </p>
           </Reveal>
 
@@ -162,7 +162,7 @@ export function Classic({ className }: { className: string }) {
             <Wave />
             <div className="addr">
               <div>
-                <h3>웨딩시티 신도림 11층 그랜드볼룸홀</h3>
+                <h3>신도림 웨딩시티 11층 그랜드볼룸홀</h3>
                 <p>{VENUE.address}</p>
               </div>
               <CopyButton text={VENUE.copyText}>주소 복사</CopyButton>
@@ -267,18 +267,18 @@ export function Classic({ className }: { className: string }) {
             <div>
               <h2>감사합니다</h2>
               <p>
-                바쁘신 와중에도 저희의 시작을
+                바쁘신 와중에도 저희의 새로운 시작을
                 <br />
                 축복해 주셔서 진심으로 감사드립니다.
                 <br />
-                서로에게 든든한 버디가 되어
+                서로 아끼고 존중하며
                 <br />
-                예쁘게 살겠습니다.
+                행복하게 잘 살아가겠습니다.
               </p>
             </div>
           </Reveal>
           <footer>
-            Minkyu &amp; Seonyoung · Dive into our forever
+            Minkyu &amp; Seonyoung · Wedding Day
             <br />
             <Link
               href="/"
