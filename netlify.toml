@@ -1,0 +1,10 @@
+# 이 파일의 설정이 Netlify 화면의 빌드 설정보다 우선합니다.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
