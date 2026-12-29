@@ -50,11 +50,11 @@ export function Classic({ className }: { className: string }) {
             <h2>초대합니다</h2>
             <Wave />
             <p className="body">
-              <b className="ac">선</b>뜻 서로의 버디가 되어
+              <b className="ac">선</b>뜻 서로의 손을 잡고
               <br />
               <b className="ac">영</b>원히 함께할 평생의 여정을 약속합니다.
               <br />
-              <b className="ac">민</b>규와 선영, 수많은 바다를 함께 여행해 온 두 사람이
+              <b className="ac">민</b>규와 선영, 서로에게 소중한 사람이 되어
               <br />
               <b className="ac">규</b>정된 목적지 없이, 함께할 내일을 향해
               <br />
